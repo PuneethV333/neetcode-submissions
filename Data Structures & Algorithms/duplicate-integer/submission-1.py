@@ -1,5 +1,8 @@
 class Solution:
-    def hasDuplicate(self,arr: list[int]) -> bool:
-       return len(arr) != len(set(arr))
-
-        
+    def hasDuplicate(self, nums: List[int]) -> bool:
+        seem = set()
+        for  num in nums:
+            if num in seem:
+                return True
+            seem.add(num)
+        return False
