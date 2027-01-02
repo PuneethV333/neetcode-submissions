@@ -1,11 +1,13 @@
 class Solution:
-    def productExceptSelf(self, arr: List[int]) -> List[int]:
-        res = []
-        for i in range(len(arr)):
+    def productExceptSelf(self, nums: List[int]) -> List[int]:
+        result = [0]*len(nums)
+        freq = {}
+        for idx,i in enumerate(nums):
             temp = 1
-            for j in range(len(arr)):
-                if(i != j):
-                    temp *= arr[j]
-            
-            res.append(temp)
-        return res
+            for j in nums:
+                if i == j:
+                    continue
+                else:
+                    temp *= j
+            result[idx] = temp
+        return result
